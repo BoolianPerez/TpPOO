@@ -43,6 +43,21 @@ public class ControladorSistema {
         }
     }
 
+
+    public ControladorSistema(RepositorioArchivo repositorio) {
+        this(repositorio, null);
+    }
+
+    public ModeloSistema cargarParaInterfaz() throws PersistenciaException {
+        modelo = new ModeloSistema();
+        modelo = repositorio.cargar();
+        return modelo;
+    }
+
+    public ModeloSistema getModelo() {
+        return modelo;
+    }
+
     public void guardar() throws PersistenciaException {
         repositorio.guardar(modelo);
     }
